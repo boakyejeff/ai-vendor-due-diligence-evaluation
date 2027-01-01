@@ -1,0 +1,767 @@
+{
+  "project": "ai-vendor-due-diligence-eval",
+  "data": "synthetic claims, fictional vendors, seeded (seed 11), 3 vendors x 14 claims, no real firm assessed",
+  "evidence_checks": [
+    "benchmark_design",
+    "leakage_control",
+    "drift_monitoring",
+    "failure_reporting"
+  ],
+  "untestable_definition": "total evidence 3 or less of 12, or benchmark_design score 0",
+  "vendors": {
+    "Vendor A (fictional)": {
+      "mean_pitch_strength_of_5": 4.41,
+      "mean_evidence_score_pct": 44.0,
+      "untestable_claims": 5,
+      "claims_total": 14,
+      "mean_evidence_by_check_of_3": {
+        "benchmark_design": 1.07,
+        "leakage_control": 1.21,
+        "drift_monitoring": 1.57,
+        "failure_reporting": 1.43
+      }
+    },
+    "Vendor B (fictional)": {
+      "mean_pitch_strength_of_5": 3.24,
+      "mean_evidence_score_pct": 62.5,
+      "untestable_claims": 1,
+      "claims_total": 14,
+      "mean_evidence_by_check_of_3": {
+        "benchmark_design": 1.93,
+        "leakage_control": 1.5,
+        "drift_monitoring": 1.86,
+        "failure_reporting": 2.21
+      }
+    },
+    "Vendor C (fictional)": {
+      "mean_pitch_strength_of_5": 3.52,
+      "mean_evidence_score_pct": 56.5,
+      "untestable_claims": 3,
+      "claims_total": 14,
+      "mean_evidence_by_check_of_3": {
+        "benchmark_design": 1.5,
+        "leakage_control": 1.71,
+        "drift_monitoring": 1.64,
+        "failure_reporting": 1.93
+      }
+    }
+  },
+  "pitch_ranking": [
+    "Vendor A (fictional)",
+    "Vendor C (fictional)",
+    "Vendor B (fictional)"
+  ],
+  "evidence_ranking": [
+    "Vendor B (fictional)",
+    "Vendor C (fictional)",
+    "Vendor A (fictional)"
+  ],
+  "ranking_flipped": true,
+  "gap_contribution_leader_minus_pitch_leader": {
+    "benchmark_design": 0.86,
+    "leakage_control": 0.29,
+    "drift_monitoring": 0.29,
+    "failure_reporting": 0.78
+  },
+  "decisive_check": "benchmark_design",
+  "ablation": {
+    "without_benchmark_design": {
+      "leader": "Vendor B (fictional)",
+      "scores_pct": {
+        "Vendor A (fictional)": 46.8,
+        "Vendor B (fictional)": 61.9,
+        "Vendor C (fictional)": 58.7
+      }
+    },
+    "without_leakage_control": {
+      "leader": "Vendor B (fictional)",
+      "scores_pct": {
+        "Vendor A (fictional)": 45.2,
+        "Vendor B (fictional)": 66.7,
+        "Vendor C (fictional)": 56.3
+      }
+    },
+    "without_drift_monitoring": {
+      "leader": "Vendor B (fictional)",
+      "scores_pct": {
+        "Vendor A (fictional)": 41.3,
+        "Vendor B (fictional)": 62.7,
+        "Vendor C (fictional)": 57.1
+      }
+    },
+    "without_failure_reporting": {
+      "leader": "Vendor B (fictional)",
+      "scores_pct": {
+        "Vendor A (fictional)": 42.9,
+        "Vendor B (fictional)": 58.7,
+        "Vendor C (fictional)": 54.0
+      }
+    }
+  },
+  "untestable_by_category": {
+    "accuracy": {
+      "untestable": 1,
+      "claims": 9,
+      "untestable_pct": 11.1
+    },
+    "cost_saving": {
+      "untestable": 2,
+      "claims": 9,
+      "untestable_pct": 22.2
+    },
+    "speed": {
+      "untestable": 0,
+      "claims": 6,
+      "untestable_pct": 0.0
+    },
+    "risk_reduction": {
+      "untestable": 2,
+      "claims": 6,
+      "untestable_pct": 33.3
+    },
+    "integration": {
+      "untestable": 0,
+      "claims": 6,
+      "untestable_pct": 0.0
+    },
+    "roadmap": {
+      "untestable": 4,
+      "claims": 6,
+      "untestable_pct": 66.7
+    }
+  },
+  "total_untestable_claims": 9,
+  "total_claims": 42,
+  "claims": [
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-01",
+      "category": "accuracy",
+      "pitch_strength": 4.42,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 0,
+        "failure_reporting": 1
+      },
+      "evidence_total_of_12": 5,
+      "evidence_score_pct": 41.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-02",
+      "category": "cost_saving",
+      "pitch_strength": 4.14,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 6,
+      "evidence_score_pct": 50.0,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-03",
+      "category": "speed",
+      "pitch_strength": 5.0,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 1,
+        "failure_reporting": 1
+      },
+      "evidence_total_of_12": 6,
+      "evidence_score_pct": 50.0,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-04",
+      "category": "risk_reduction",
+      "pitch_strength": 4.63,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 8,
+      "evidence_score_pct": 66.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-05",
+      "category": "integration",
+      "pitch_strength": 3.96,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 2,
+        "drift_monitoring": 2,
+        "failure_reporting": 1
+      },
+      "evidence_total_of_12": 6,
+      "evidence_score_pct": 50.0,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-06",
+      "category": "roadmap",
+      "pitch_strength": 3.99,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 1,
+        "drift_monitoring": 2,
+        "failure_reporting": 0
+      },
+      "evidence_total_of_12": 3,
+      "evidence_score_pct": 25.0,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-07",
+      "category": "accuracy",
+      "pitch_strength": 4.85,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-08",
+      "category": "cost_saving",
+      "pitch_strength": 4.25,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 1
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-09",
+      "category": "speed",
+      "pitch_strength": 4.57,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 1,
+        "drift_monitoring": 2,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-10",
+      "category": "risk_reduction",
+      "pitch_strength": 3.98,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 0,
+        "drift_monitoring": 0,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 2,
+      "evidence_score_pct": 16.7,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-11",
+      "category": "integration",
+      "pitch_strength": 5.0,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 0,
+        "drift_monitoring": 0,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 5,
+      "evidence_score_pct": 41.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-12",
+      "category": "roadmap",
+      "pitch_strength": 3.73,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 0,
+        "drift_monitoring": 0,
+        "failure_reporting": 0
+      },
+      "evidence_total_of_12": 0,
+      "evidence_score_pct": 0.0,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-13",
+      "category": "accuracy",
+      "pitch_strength": 4.27,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 1,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor A (fictional)",
+      "claim_id": "A-14",
+      "category": "cost_saving",
+      "pitch_strength": 4.92,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 2,
+        "drift_monitoring": 3,
+        "failure_reporting": 0
+      },
+      "evidence_total_of_12": 5,
+      "evidence_score_pct": 41.7,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-01",
+      "category": "accuracy",
+      "pitch_strength": 2.79,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 1,
+        "drift_monitoring": 0,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 4,
+      "evidence_score_pct": 33.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-02",
+      "category": "cost_saving",
+      "pitch_strength": 3.86,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 3,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 9,
+      "evidence_score_pct": 75.0,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-03",
+      "category": "speed",
+      "pitch_strength": 3.04,
+      "evidence": {
+        "benchmark_design": 3,
+        "leakage_control": 3,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 10,
+      "evidence_score_pct": 83.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-04",
+      "category": "risk_reduction",
+      "pitch_strength": 3.88,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 0,
+        "drift_monitoring": 0,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 4,
+      "evidence_score_pct": 33.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-05",
+      "category": "integration",
+      "pitch_strength": 4.01,
+      "evidence": {
+        "benchmark_design": 3,
+        "leakage_control": 3,
+        "drift_monitoring": 2,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 11,
+      "evidence_score_pct": 91.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-06",
+      "category": "roadmap",
+      "pitch_strength": 4.05,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 0,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 6,
+      "evidence_score_pct": 50.0,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-07",
+      "category": "accuracy",
+      "pitch_strength": 2.98,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 3,
+        "drift_monitoring": 3,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 11,
+      "evidence_score_pct": 91.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-08",
+      "category": "cost_saving",
+      "pitch_strength": 2.97,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 1
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-09",
+      "category": "speed",
+      "pitch_strength": 2.24,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 9,
+      "evidence_score_pct": 75.0,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-10",
+      "category": "risk_reduction",
+      "pitch_strength": 2.82,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 0,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 6,
+      "evidence_score_pct": 50.0,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-11",
+      "category": "integration",
+      "pitch_strength": 2.71,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 2,
+        "drift_monitoring": 3,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 8,
+      "evidence_score_pct": 66.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-12",
+      "category": "roadmap",
+      "pitch_strength": 3.22,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 0,
+        "drift_monitoring": 1,
+        "failure_reporting": 1
+      },
+      "evidence_total_of_12": 3,
+      "evidence_score_pct": 25.0,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-13",
+      "category": "accuracy",
+      "pitch_strength": 3.3,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 1,
+        "drift_monitoring": 2,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor B (fictional)",
+      "claim_id": "B-14",
+      "category": "cost_saving",
+      "pitch_strength": 3.45,
+      "evidence": {
+        "benchmark_design": 3,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 10,
+      "evidence_score_pct": 83.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-01",
+      "category": "accuracy",
+      "pitch_strength": 3.73,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 0,
+        "drift_monitoring": 3,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-02",
+      "category": "cost_saving",
+      "pitch_strength": 3.47,
+      "evidence": {
+        "benchmark_design": 3,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 1
+      },
+      "evidence_total_of_12": 8,
+      "evidence_score_pct": 66.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-03",
+      "category": "speed",
+      "pitch_strength": 3.76,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 1,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-04",
+      "category": "risk_reduction",
+      "pitch_strength": 3.37,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 2,
+        "drift_monitoring": 0,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 4,
+      "evidence_score_pct": 33.3,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-05",
+      "category": "integration",
+      "pitch_strength": 3.31,
+      "evidence": {
+        "benchmark_design": 3,
+        "leakage_control": 2,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 9,
+      "evidence_score_pct": 75.0,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-06",
+      "category": "roadmap",
+      "pitch_strength": 3.92,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 2,
+        "drift_monitoring": 0,
+        "failure_reporting": 0
+      },
+      "evidence_total_of_12": 2,
+      "evidence_score_pct": 16.7,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-07",
+      "category": "accuracy",
+      "pitch_strength": 3.35,
+      "evidence": {
+        "benchmark_design": 0,
+        "leakage_control": 1,
+        "drift_monitoring": 3,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": true
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-08",
+      "category": "cost_saving",
+      "pitch_strength": 3.99,
+      "evidence": {
+        "benchmark_design": 3,
+        "leakage_control": 2,
+        "drift_monitoring": 1,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 8,
+      "evidence_score_pct": 66.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-09",
+      "category": "speed",
+      "pitch_strength": 3.5,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 1,
+        "failure_reporting": 3
+      },
+      "evidence_total_of_12": 8,
+      "evidence_score_pct": 66.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-10",
+      "category": "risk_reduction",
+      "pitch_strength": 4.15,
+      "evidence": {
+        "benchmark_design": 2,
+        "leakage_control": 2,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 8,
+      "evidence_score_pct": 66.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-11",
+      "category": "integration",
+      "pitch_strength": 3.68,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 2,
+        "drift_monitoring": 3,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 8,
+      "evidence_score_pct": 66.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-12",
+      "category": "roadmap",
+      "pitch_strength": 3.29,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 2,
+        "drift_monitoring": 0,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 5,
+      "evidence_score_pct": 41.7,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-13",
+      "category": "accuracy",
+      "pitch_strength": 2.87,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 2,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    },
+    {
+      "vendor": "Vendor C (fictional)",
+      "claim_id": "C-14",
+      "category": "cost_saving",
+      "pitch_strength": 2.93,
+      "evidence": {
+        "benchmark_design": 1,
+        "leakage_control": 2,
+        "drift_monitoring": 2,
+        "failure_reporting": 2
+      },
+      "evidence_total_of_12": 7,
+      "evidence_score_pct": 58.3,
+      "untestable": false
+    }
+  ]
+}
